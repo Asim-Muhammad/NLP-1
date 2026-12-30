@@ -40,6 +40,12 @@
   - Trained vectorizers and embedding models saved to `models/`
   - Unified interface `get_document_representation(raw_doc, rep)` using exact Phase 1 cleaning pipeline
 
+### Phase 3: Deep Learning Models - ANN, RNN & LSTM (`assignment-3`)
+- Part A: Artificial Neural Network (ANN / MLP) over unigram+bigram TF-IDF features (`Dense(256)` + `BatchNormalization` + `Dropout`)
+- Part B: SimpleRNN over padded word sequences (`MAX_LEN=200`) initialized with Word2Vec embeddings
+- Part C: Bidirectional LSTM (`Bidirectional(LSTM(64, return_sequences=True))` + `GlobalMaxPooling1D`) with `SpatialDropout1D`
+- Part D: Side-by-side test comparison (Accuracy, Precision, Recall, F1, ROC-AUC), confusion matrices, ROC curves, error analysis, and unified `predict_news(raw_text, model_name)` inference
+
 ---
 
 ## Setup & Reproduction
@@ -53,16 +59,18 @@ venv\Scripts\activate
 source venv/bin/activate
 
 pip install -r requirements.txt
-python -m nltk.downloader punkt stopwords
+python -m nltk.downloader punkt stopwords wordnet
 python -m spacy download en_core_web_sm
 ```
 
 ### 2. Running the Pipelines
 - Phase 1: Open and run `NLP_Assignment_1_Pipeline.ipynb`
 - Phase 2: Open and run `NLP_Assignment_2.ipynb`
+- Phase 3: Open and run `NLP_Assignment_3.ipynb`
 
 ### 3. Model Regeneration (Optional)
 To retrain and regenerate all models and vectorizers from scratch:
 ```bash
 python train_models.py
+python train_deep_models.py
 ```
