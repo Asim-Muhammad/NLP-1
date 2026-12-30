@@ -4,9 +4,12 @@ data/
 *.parquet
 *.zip
 
-# Heavy embedding binaries (exceed GitHub 100MB limit; regenerated via train_models.py)
+# Heavy embedding and deep learning binaries (exceed GitHub limits; regenerated via train scripts)
 models/*.model*
 models/*.npy
+models/*.keras
+models/*.h5
+models/*.joblib
 
 # Word documents and reports
 *.docx
